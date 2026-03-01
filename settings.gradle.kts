@@ -31,6 +31,7 @@ rootProject.name = "hm-assignment"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":app")
+include(":data")
 include(":core:ui")
 include(":core:navigation")
 include(":domain:entity")

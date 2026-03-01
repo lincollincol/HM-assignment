@@ -43,7 +43,6 @@ import kotlinx.collections.immutable.ImmutableList
 import com.lincollincol.hmassignment.core.ui.R
 
 private const val LIST_COLUMNS = 2
-private const val VISIBLE_COLORS = 4
 
 @Composable
 fun ProductsListRoute(

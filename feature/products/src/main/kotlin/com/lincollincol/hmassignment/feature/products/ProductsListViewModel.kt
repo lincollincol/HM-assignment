@@ -1,36 +1,40 @@
 package com.lincollincol.hmassignment.feature.products
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.lincollincol.hmassignment.domain.entity.Product
+import com.lincollincol.hmassignment.domain.products.GetProductsUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 import kotlin.random.Random
 
-class ProductsListViewModel : ViewModel() {
+@HiltViewModel
+class ProductsListViewModel @Inject constructor(
+    private val getProductsUseCase: GetProductsUseCase
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProductsListState())
     val uiState = _uiState.asStateFlow()
 
     init {
-        val products = List(20) {
-            Product(
-                id = "$it",
-                productName = "Product $it",
-                url = "",
-                brandName = "H&M",
-                formattedPrices = "${Random.nextInt(10, 30)} kr.",
-                colors = listOf(
-                    Product.Color("", "#2E3036"),
-                    Product.Color("", "#ACAAAD"),
-                    Product.Color("", "#3E64A7"),
-                    Product.Color("", "#706C6F"),
-                    Product.Color("", "#000000"),
-                )
-            )
+        loadProducts()
+    }
+
+    private fun loadProducts() = viewModelScope.launch {
+        try {
+            val products = getProductsUseCase()
+                .map { ProductListUiModel(it, false) }
+                .toPersistentList()
+            _uiState.update { it.copy(products = products) }
+        } catch (e: Exception) {
+
         }
-        _uiState.update { it.copy(products = products.map { ProductListUiModel(it, false) }.toPersistentList()) }
     }
 
     fun saveProduct(id: String) {
