@@ -35,6 +35,7 @@ class LibraryPlugin : Plugin<Project> {
         configureKotlinOptions()
         dependencies {
             implementation(libs.androidx.core.ktx)
+            implementation(libs.kotlinx.collections.immutable)
         }
     }
 }
