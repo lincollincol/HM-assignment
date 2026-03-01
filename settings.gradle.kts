@@ -32,6 +32,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":app")
 include(":core:ui")
+include(":core:navigation")
 include(":domain:entity")
 include(":domain:products")
 include(":feature:products")

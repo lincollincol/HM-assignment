@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -36,10 +37,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.toColorInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.lincollincol.hmassignment.core.ui.extensions.generatePastelColor
 import com.lincollincol.hmassignment.core.ui.theme.HMAssignmentTheme
 import kotlinx.collections.immutable.ImmutableList
+import com.lincollincol.hmassignment.core.ui.R
+
+private const val LIST_COLUMNS = 2
+private const val VISIBLE_COLORS = 4
 
 @Composable
 fun ProductsListRoute(
@@ -78,7 +82,7 @@ fun ProductsListScreen(
                     IconButton(onClick = onFavoritesClick) {
                         Icon(
                             imageVector = Icons.Default.Favorite,
-                            contentDescription = "Search"
+                            contentDescription = stringResource(R.string.btn_view_saved_products)
                         )
                     }
                 }
@@ -112,7 +116,7 @@ fun ProductsList(
 ) {
     LazyVerticalGrid(
         modifier = modifier,
-        columns = GridCells.Fixed(2)
+        columns = GridCells.Fixed(LIST_COLUMNS)
     ) {
         items(items = products) {
             ProductItem(
@@ -152,7 +156,7 @@ fun ProductItem(
                     Icon(
                         modifier = Modifier.size(16.dp),
                         imageVector = if (model.isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = "Saved"
+                        contentDescription = stringResource(R.string.btn_save_product)
                     )
                 }
             }
@@ -181,17 +185,18 @@ fun ProductItem(
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    model.product.colors.take(4).onEach {
+                    model.colors.onEach {
                         Box(
                             modifier = Modifier
                                 .padding(1.dp)
                                 .size(8.dp)
-                                .background(Color(it.hex.toColorInt()))
+                                .background(it)
                                 .border(width = 1.dp, color = Color.Black)
                         )
                     }
                     Text(
-                        text = "+4",
+                        modifier = Modifier.padding(start = 4.dp),
+                        text = model.extraColorsCount,
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

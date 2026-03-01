@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">hm-assignment</string>
+    <string name="btn_view_saved_products">View saved products</string>
+    <string name="btn_save_product">Save product</string>
+</resources>

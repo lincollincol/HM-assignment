@@ -6,12 +6,14 @@ import com.lincollincol.convention.plugins
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import kotlin.jvm.kotlin
 
 class ApplicationPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         plugins {
             alias(libs.plugins.android.application)
             alias(libs.plugins.ksp)
+            alias(libs.plugins.kotlin.serialization)
             alias(libs.plugins.hmassignment.compose)
             alias(libs.plugins.hmassignment.hilt)
         }

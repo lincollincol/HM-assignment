@@ -10,12 +10,14 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
+import kotlin.jvm.kotlin
 
 class LibraryPlugin : Plugin<Project> {
     override fun apply(target: Project): Unit = with(target) {
         plugins {
             alias(libs.plugins.android.library)
             alias(libs.plugins.ksp)
+            alias(libs.plugins.kotlin.serialization)
             alias(libs.plugins.hmassignment.hilt)
         }
         configureLibrary {

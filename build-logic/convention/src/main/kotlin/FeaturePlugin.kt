@@ -21,6 +21,7 @@ class FeaturePlugin : Plugin<Project> {
         }
         dependencies {
             implementation(project(":core:ui"))
+            implementation(project(":core:navigation"))
             implementation(project(":domain:entity"))
             implementation(libs.androidx.lifecycle.runtime.ktx)
             implementation(libs.androidx.activity.compose)
