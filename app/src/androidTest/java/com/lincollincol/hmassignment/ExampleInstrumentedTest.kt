@@ -1,4 +1,4 @@
-package com.lincollincol.hm_assignment
+package com.lincollincol.hmassignment
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

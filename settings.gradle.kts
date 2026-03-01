@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -23,4 +24,14 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "hm-assignment"
+
+/**
+ * Enables typesafe projects accessors feature. Example: implementation(projects.android.feature.shop)
+ */
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 include(":app")
+include(":core:ui")
+include(":domain:entity")
+include(":domain:products")
+include(":feature:products")

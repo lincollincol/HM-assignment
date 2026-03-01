@@ -1,4 +1,4 @@
-package com.lincollincol.hm_assignment.ui.theme
+package com.lincollincol.hmassignment.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

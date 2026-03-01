@@ -1,6 +1,5 @@
-package com.lincollincol.hm_assignment.ui.theme
+package com.lincollincol.hmassignment.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

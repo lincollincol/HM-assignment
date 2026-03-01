@@ -1,4 +1,4 @@
-package com.lincollincol.hm_assignment
+package com.lincollincol.hmassignment
 
 import org.junit.Test
 
