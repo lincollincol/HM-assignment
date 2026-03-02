@@ -7,7 +7,7 @@ import com.lincollincol.hmassignment.domain.entity.Product
 import java.util.UUID
 
 @Stable
-data class ProductUiModel(
+internal data class ProductUiModel(
     val product: Product,
     val isSaved: Boolean
 ) {

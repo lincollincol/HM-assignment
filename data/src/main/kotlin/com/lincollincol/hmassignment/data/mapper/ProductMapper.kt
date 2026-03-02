@@ -9,7 +9,7 @@ import kotlinx.serialization.InternalSerializationApi
 import kotlin.collections.orEmpty
 
 @OptIn(InternalSerializationApi::class)
-fun ProductApiModel.toDomain() = Product(
+internal fun ProductApiModel.toDomain() = Product(
     id = id.orEmpty(),
     productName = productName.orEmpty(),
     imageUrl = images?.firstOrNull()?.url.orEmpty(),
@@ -21,7 +21,7 @@ fun ProductApiModel.toDomain() = Product(
 )
 
 @OptIn(InternalSerializationApi::class)
-fun SearchHitsApiModel.toDomain(
+internal fun SearchHitsApiModel.toDomain(
     pagination: SearchResponse.Pagination,
     meta: SearchResponse.Meta
 ) = ProductSearchResult(

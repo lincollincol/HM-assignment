@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @InternalSerializationApi
 @Serializable
-data class SearchResponse(
+internal data class SearchResponse(
     val pagination: Pagination,
     val searchHits: SearchHitsApiModel,
     val searchMeta: Meta,

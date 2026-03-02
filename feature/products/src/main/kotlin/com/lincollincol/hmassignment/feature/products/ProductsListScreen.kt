@@ -73,7 +73,7 @@ private const val LIST_COLUMNS = 2
 private const val PREFETCH_THRESHOLD = 5
 
 @Composable
-fun ProductsListRoute(
+internal fun ProductsListRoute(
     viewModel: ProductsListViewModel = hiltViewModel(),
     onProductClick: (String) -> Unit,
 ) {
@@ -90,7 +90,7 @@ fun ProductsListRoute(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductsListScreen(
+internal fun ProductsListScreen(
     state: ProductsListState,
     onProductClick: (String) -> Unit,
     onSaveClick: (String) -> Unit,
@@ -182,7 +182,7 @@ fun ProductsListScreen(
 }
 
 @Composable
-fun ProductsList(
+internal fun ProductsList(
     modifier: Modifier,
     gridState: LazyGridState,
     products: ImmutableList<ProductUiModel>,
@@ -237,7 +237,7 @@ fun ProductsList(
 }
 
 @Composable
-fun ProductItem(
+internal fun ProductItem(
     modifier: Modifier = Modifier,
     model: ProductUiModel,
     knownAspectRatio: Float?,

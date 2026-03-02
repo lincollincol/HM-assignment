@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @InternalSerializationApi
 @Serializable
-data class ProductApiModel(
+internal data class ProductApiModel(
     val id: String?,
     val productName: String?,
     val url: String?,

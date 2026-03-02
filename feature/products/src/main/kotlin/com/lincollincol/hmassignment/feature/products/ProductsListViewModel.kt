@@ -19,7 +19,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 @HiltViewModel
-class ProductsListViewModel @Inject constructor(
+internal class ProductsListViewModel @Inject constructor(
     private val getProductsUseCase: GetProductsUseCase,
     private val saveProductUseCase: SaveProductUseCase,
 ) : ViewModel() {

@@ -10,7 +10,7 @@ import kotlinx.collections.immutable.persistentListOf
 import java.net.UnknownHostException
 
 @Stable
-data class ProductsListState(
+internal data class ProductsListState(
     val query: String? = null,
     val products: ImmutableList<ProductUiModel> = persistentListOf(),
     val currentPage: Int? = null,

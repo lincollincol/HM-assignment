@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @InternalSerializationApi
 @Serializable
-data class SearchHitsApiModel(
+internal data class SearchHitsApiModel(
     val productList: List<ProductApiModel>?,
     val numberOfHits: Int
 )

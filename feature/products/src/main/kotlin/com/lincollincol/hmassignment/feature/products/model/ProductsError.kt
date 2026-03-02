@@ -8,7 +8,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.lincollincol.hmassignment.core.ui.R
 
-enum class ProductsError(
+internal enum class ProductsError(
     val icon: ImageVector,
     @get:StringRes val message: Int
 ) {
