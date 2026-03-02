@@ -219,7 +219,8 @@ internal fun ProductsList(
     ) {
         items(
             items = products,
-            key = { it.product.id }
+            // This can be optimized, but I'm not sure whether the search results may contain duplicate items
+            // key = { it.product.id }
         ) {
             ProductItem(
                 model = it,
