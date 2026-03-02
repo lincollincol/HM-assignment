@@ -1,7 +1,7 @@
 package com.lincollincol.hmassignment.domain.products.repository
 
-import com.lincollincol.hmassignment.domain.entity.Product
+import com.lincollincol.hmassignment.domain.entity.ProductSearchResult
 
 interface ProductsRepository {
-    suspend fun getProducts(): List<Product>
+    suspend fun getProducts(page: Int): ProductSearchResult
 }

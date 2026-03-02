@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.hmassignment.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {

@@ -6,9 +6,10 @@ dependencies {
     // Project modules
     implementation(projects.domain.entity)
     implementation(projects.domain.products)
-    implementation(projects.data)
     implementation(projects.core.ui)
+    implementation(projects.core.common)
     implementation(projects.core.navigation)
+    implementation(projects.data)
     implementation(projects.feature.products)
 
     // App dependencies

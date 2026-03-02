@@ -7,14 +7,14 @@ import com.lincollincol.hmassignment.domain.entity.Product
 import java.util.UUID
 
 @Stable
-data class ProductListUiModel(
+data class ProductUiModel(
     val product: Product,
     val isSaved: Boolean
 ) {
     companion object {
         private const val VISIBLE_COLORS = 4
 
-        fun preview(isSaved: Boolean) = ProductListUiModel(
+        fun preview(isSaved: Boolean) = ProductUiModel(
             Product(
                 UUID.randomUUID().toString(),
                 "Jeans",
@@ -28,9 +28,14 @@ data class ProductListUiModel(
     }
 
     val colors get() = product.colors
-        .map { Color(it.hex.toColorInt()) }
+        .map { Color("#${it.hex.removePrefix("#")}".toColorInt()) }
         .take(VISIBLE_COLORS)
 
-    val extraColorsCount get() = "+${product.colors.count() - VISIBLE_COLORS}"
+    val extraColorsCount get() = (product.colors.size - VISIBLE_COLORS)
+        .takeIf { it > 0 }
+        ?.let { "+$it" }
+        .orEmpty()
+
+    val totalColorsCount get() = product.colors.count()
 
 }

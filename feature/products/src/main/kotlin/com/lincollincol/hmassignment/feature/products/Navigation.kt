@@ -9,7 +9,6 @@ fun EntryProviderScope<NavKey>.productListEntry(navigator: Navigator) {
     entry<ProductsList> {
         ProductsListRoute(
             onProductClick = {},
-            onFavoritesClick = {}
         )
     }
 }

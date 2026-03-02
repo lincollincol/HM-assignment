@@ -2,17 +2,18 @@ package com.lincollincol.hmassignment.feature.products
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.lincollincol.hmassignment.domain.entity.Product
+import com.lincollincol.hmassignment.core.common.extensions.capitalized
+import com.lincollincol.hmassignment.core.common.extensions.greater
 import com.lincollincol.hmassignment.domain.products.GetProductsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Locale
 import javax.inject.Inject
-import kotlin.random.Random
 
 @HiltViewModel
 class ProductsListViewModel @Inject constructor(
@@ -26,15 +27,39 @@ class ProductsListViewModel @Inject constructor(
         loadProducts()
     }
 
-    private fun loadProducts() = viewModelScope.launch {
-        try {
-            val products = getProductsUseCase()
-                .map { ProductListUiModel(it, false) }
-                .toPersistentList()
-            _uiState.update { it.copy(products = products) }
-        } catch (e: Exception) {
-
+    fun loadMore() {
+        val state = _uiState.value
+        val lastPageReached = state.run {
+            currentPage != null && totalPages != null && currentPage >= totalPages
         }
+        if (!lastPageReached) loadProducts(state.nextPage)
+    }
+
+    private fun loadProducts(page: Int? = null) = viewModelScope.launch {
+        try {
+            _uiState.update { it.copy(isLoading = true) }
+            val search = getProductsUseCase(page)
+            val loadedProducts = search.products.map { ProductUiModel(it, false) }
+            _uiState.update {
+                val products = if (it.currentPage.greater(search.currentPage)) loadedProducts
+                else it.products + loadedProducts
+                it.copy(
+                    query = search.query,
+                    products = persistentListOf(),//products.toPersistentList(),
+                    currentPage = search.currentPage,
+                    nextPage = search.nextPage,
+                    totalPages = search.totalPages,
+                    totalResults = search.totalResults,
+                    isLoading = false
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    fun scrollToTop() {
+        loadProducts()
     }
 
     fun saveProduct(id: String) {

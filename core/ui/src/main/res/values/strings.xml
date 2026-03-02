@@ -2,4 +2,11 @@
     <string name="app_name">hm-assignment</string>
     <string name="btn_view_saved_products">View saved products</string>
     <string name="btn_save_product">Save product</string>
+    <string name="description_product_image">Product %1$s</string>
+    <string name="description_available_colors">Product available in %1$d colors</string>
+    <string name="description_product_saved">Product saved</string>
+    <string name="description_product_not_saved">Product not saved</string>
+    <string name="description_scroll_to_top">Scroll products list to top</string>
+    <string name="message_no_results">No results found for this query \"%1$s\" ...</string>
+    <string name="message_no_internet_connection">No internet connection ...</string>
 </resources>
