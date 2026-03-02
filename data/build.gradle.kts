@@ -4,6 +4,7 @@ plugins {
 }
 
 dependencies {
+    implementation(projects.core.common)
     implementation(projects.domain.entity)
     implementation(projects.domain.products)
     implementation(platform(libs.okhttp.bom))

@@ -23,6 +23,10 @@ fun HMAssignmentApp() {
         NavDisplay(
             entryProvider = entryProvider {
                 productListEntry(navigator)
+                // profileFeatureEntry(navigator)
+                // basketFeatureEntry(navigator)
+                // settingsFeatureEntry(navigator)
+                // etc.
             },
             backStack = stack,
             onBack = navigator::back

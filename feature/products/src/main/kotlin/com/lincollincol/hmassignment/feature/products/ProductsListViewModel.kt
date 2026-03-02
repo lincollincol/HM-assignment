@@ -2,9 +2,12 @@ package com.lincollincol.hmassignment.feature.products
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.lincollincol.hmassignment.core.common.exception.NoInternetException
 import com.lincollincol.hmassignment.core.common.extensions.capitalized
 import com.lincollincol.hmassignment.core.common.extensions.greater
 import com.lincollincol.hmassignment.domain.products.GetProductsUseCase
+import com.lincollincol.hmassignment.domain.products.SaveProductUseCase
+import com.lincollincol.hmassignment.feature.products.model.ProductUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
@@ -17,7 +20,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProductsListViewModel @Inject constructor(
-    private val getProductsUseCase: GetProductsUseCase
+    private val getProductsUseCase: GetProductsUseCase,
+    private val saveProductUseCase: SaveProductUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ProductsListState())
@@ -45,16 +49,17 @@ class ProductsListViewModel @Inject constructor(
                 else it.products + loadedProducts
                 it.copy(
                     query = search.query,
-                    products = persistentListOf(),//products.toPersistentList(),
+                    products = products.toPersistentList(),
                     currentPage = search.currentPage,
                     nextPage = search.nextPage,
                     totalPages = search.totalPages,
-                    totalResults = search.totalResults,
-                    isLoading = false
+                    totalResults = search.totalResults
                 )
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            _uiState.update { it.copy(error = e) }
+        } finally {
+            _uiState.update { it.copy(isLoading = false) }
         }
     }
 
@@ -62,8 +67,17 @@ class ProductsListViewModel @Inject constructor(
         loadProducts()
     }
 
-    fun saveProduct(id: String) {
-        println(id)
+    fun reloadProducts() {
+        _uiState.update { it.copy(error = null) }
+        loadProducts()
+    }
+
+    fun saveProduct(id: String) = viewModelScope.launch {
+        try {
+            saveProductUseCase(id)
+        } catch (e: Exception) {
+            // Handle action specific error
+        }
     }
 
 }

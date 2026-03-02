@@ -2,6 +2,7 @@ package com.lincollincol.hmassignment.feature.products
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,16 +20,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,6 +59,7 @@ import androidx.compose.ui.semantics.invisibleToUser
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -64,6 +71,7 @@ import coil3.request.crossfade
 import com.lincollincol.hmassignment.core.ui.theme.HMAssignmentTheme
 import kotlinx.collections.immutable.ImmutableList
 import com.lincollincol.hmassignment.core.ui.R
+import com.lincollincol.hmassignment.feature.products.model.ProductUiModel
 import kotlinx.coroutines.launch
 
 private const val LIST_COLUMNS = 2
@@ -80,6 +88,7 @@ fun ProductsListRoute(
         onProductClick = onProductClick,
         onSaveClick = viewModel::saveProduct,
         onLoadMore = viewModel::loadMore,
+        onReload = viewModel::reloadProducts,
         onScrollToTop = viewModel::scrollToTop
     )
 }
@@ -91,11 +100,11 @@ fun ProductsListScreen(
     onProductClick: (String) -> Unit,
     onSaveClick: (String) -> Unit,
     onLoadMore: () -> Unit,
-    onScrollToTop: () -> Unit
+    onScrollToTop: () -> Unit,
+    onReload: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val gridState = rememberLazyGridState()
-    val scrollToTopDescription = stringResource(R.string.description_scroll_to_top)
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
@@ -117,6 +126,30 @@ fun ProductsListScreen(
         ) {
             if (state.isLoading && state.products.isEmpty()) {
                 CircularProgressIndicator()
+            } else if (state.displayError != null) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        modifier = Modifier.size(64.dp),
+                        imageVector = state.displayError?.icon ?: Icons.Default.Info,
+                        contentDescription = null
+                    )
+                    Text(
+                        text = stringResource(
+                            state.displayError?.message ?: R.string.message_something_went_wrong
+                        ),
+                        style = MaterialTheme.typography.titleLarge,
+                        textAlign = TextAlign.Center
+                    )
+                    TextButton(
+                        onClick = onReload,
+                    ) {
+                        Text(stringResource(R.string.btn_try_again))
+                    }
+                }
             } else if (state.products.isNotEmpty()) {
                 ProductsList(
                     modifier = Modifier.fillMaxSize(),
@@ -126,31 +159,13 @@ fun ProductsListScreen(
                     onSaveClick = onSaveClick,
                     onLoadMore = onLoadMore
                 )
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Icon(
-                        modifier = Modifier.size(64.dp),
-                        imageVector = Icons.Default.Search,
-                        contentDescription = null
-                    )
-                    Text(
-                        text = stringResource(
-                            R.string.message_no_results,
-                            state.query.orEmpty()
-                        ),
-                        style = MaterialTheme.typography.titleLarge
-                    )
-                }
             }
             if (state.canScrollToTop) {
                 SmallFloatingActionButton(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(16.dp)
-                        .semantics { contentDescription = scrollToTopDescription },
+                        .semantics(mergeDescendants = true) {},
                     containerColor = Color.DarkGray,
                     contentColor = Color.LightGray,
                     onClick = {
@@ -161,7 +176,7 @@ fun ProductsListScreen(
                     Icon(
                         modifier = Modifier.rotate(90F),
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = null
+                        contentDescription = stringResource(R.string.description_scroll_to_top)
                     )
                 }
             }

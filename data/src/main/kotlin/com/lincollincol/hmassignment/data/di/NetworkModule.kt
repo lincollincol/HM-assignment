@@ -1,9 +1,12 @@
 package com.lincollincol.hmassignment.data.di
 
+import android.content.Context
+import com.lincollincol.hmassignment.data.interceptor.NetworkConnectionInterceptor
 import com.lincollincol.hmassignment.data.network.ProductsService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -25,8 +28,17 @@ internal object NetworkModule {
         }
 
     @Provides
-    fun provideOkHttpClient(loggingInterceptor: HttpLoggingInterceptor): OkHttpClient =
+    fun provideNetworkInterceptor(
+        @ApplicationContext context: Context
+    ): NetworkConnectionInterceptor = NetworkConnectionInterceptor(context)
+
+    @Provides
+    fun provideOkHttpClient(
+        networkInterceptor: NetworkConnectionInterceptor,
+        loggingInterceptor: HttpLoggingInterceptor,
+    ): OkHttpClient =
         OkHttpClient.Builder()
+            .addInterceptor(networkInterceptor)
             .addInterceptor(loggingInterceptor)
             .build()
 

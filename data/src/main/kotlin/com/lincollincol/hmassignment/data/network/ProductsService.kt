@@ -9,10 +9,6 @@ import retrofit2.http.Query
 
 internal interface ProductsService {
 
-    // sv_se
-    // en_gb
-    // en_us
-
     @OptIn(InternalSerializationApi::class)
     @GET("/search-services/v1/{locale}/search/resultpage?touchPoint=android")
     suspend fun getExchangeRate(
@@ -20,5 +16,5 @@ internal interface ProductsService {
         @Query("query") query: String,
         @Query("page") page: Int
     ): SearchResponse
-    // &query=jeans&page=1
+
 }

@@ -1,4 +1,4 @@
-package com.lincollincol.hmassignment.feature.products
+package com.lincollincol.hmassignment.feature.products.model
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color

@@ -44,4 +44,12 @@ internal class ProductsRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun saveProduct(id: String) {
+        // Make a request to save product (add to favorite)
+        // val response = productsService.saveProduct(id)
+        // if (response.isSuccess) cache.update(id)
+        // ---
+        // Flow might be used here to combine with local products, to achieve reactive updates
+    }
+
 }
