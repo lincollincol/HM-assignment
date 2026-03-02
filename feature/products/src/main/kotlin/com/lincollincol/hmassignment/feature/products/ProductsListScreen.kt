@@ -21,15 +21,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SmallFloatingActionButton
 import androidx.compose.material3.Surface
@@ -52,11 +48,9 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CollectionInfo
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
-import androidx.compose.ui.semantics.invisibleToUser
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
@@ -269,19 +263,15 @@ fun ProductItem(
             Box(
                 modifier = Modifier.fillMaxWidth()
                     .let { if (knownAspectRatio != null) it.aspectRatio(knownAspectRatio) else it }
-                    .semantics(mergeDescendants = false) {}
             ) {
                 AsyncImage(
                     modifier = Modifier.fillMaxSize(),
                     model = ImageRequest.Builder(LocalContext.current)
-                        .data(model.product.url)
+                        .data(model.product.imageUrl)
                         .crossfade(true)
                         .build(),
                     placeholder = ColorPainter(Color.LightGray),
-                    contentDescription = stringResource(
-                        R.string.description_product_image,
-                        model.product.productName
-                    ),
+                    contentDescription = null,
                     onSuccess = { state ->
                         if (knownAspectRatio == null) {
                             val size = state.painter.intrinsicSize
@@ -299,7 +289,7 @@ fun ProductItem(
                     onClick = { onSaveClick(model.product.id) }
                 ) {
                     Icon(
-                        modifier = Modifier.size(16.dp).semantics { invisibleToUser() },
+                        modifier = Modifier.size(16.dp),
                         imageVector = if (model.isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         contentDescription = null
                     )

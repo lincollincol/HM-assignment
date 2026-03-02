@@ -1,6 +1,17 @@
 plugins {
     alias(libs.plugins.hmassignment.library)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.secrets)
+}
+
+android {
+    buildFeatures {
+        buildConfig = true
+    }
+}
+
+secrets {
+    defaultPropertiesFileName = "secrets.defaults.properties"
 }
 
 dependencies {
@@ -9,7 +20,6 @@ dependencies {
     implementation(projects.domain.products)
     implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp)
-    implementation(libs.okhttp.logging)
     implementation(libs.retrofit)
     implementation(libs.retrofit.kotlin.serialization)
     implementation(libs.kotlinx.serialization.json)

@@ -12,7 +12,7 @@ import kotlin.collections.orEmpty
 fun ProductApiModel.toDomain() = Product(
     id = id.orEmpty(),
     productName = productName.orEmpty(),
-    url = images?.firstOrNull()?.url.orEmpty(),
+    imageUrl = images?.firstOrNull()?.url.orEmpty(),
     brandName = brandName.orEmpty(),
     formattedPrices = prices?.minBy { it.price }?.formattedPrice.orEmpty(),
     colors = swatches?.map {
