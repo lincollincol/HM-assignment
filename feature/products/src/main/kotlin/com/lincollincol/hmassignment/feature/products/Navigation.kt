@@ -5,10 +5,17 @@ import androidx.navigation3.runtime.NavKey
 import com.lincollincol.hmassignment.core.navigation.Navigator
 import com.lincollincol.hmassignment.core.navigation.ProductsList
 
-fun EntryProviderScope<NavKey>.productListEntry(navigator: Navigator) {
+fun EntryProviderScope<NavKey>.productFeatureEntry(navigator: Navigator) {
     entry<ProductsList> {
         ProductsListRoute(
-            onProductClick = {},
+            onProductClick = { /* navigator.navigateToDetails(it) */ },
         )
     }
+//    entry<ProductDetails> {
+//        ProductDetailsRoute(...)
+//    }
+//    entry<SavedProducts> {
+//        SavedProductsRoute(...)
+//    }
+//    ...
 }

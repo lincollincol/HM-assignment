@@ -8,11 +8,9 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.lincollincol.hmassignment.feature.products.ProductsListRoute
-import com.lincollincol.hmassignment.feature.products.ProductsListScreen
 import com.lincollincol.hmassignment.core.navigation.Navigator
 import com.lincollincol.hmassignment.core.navigation.ProductsList
-import com.lincollincol.hmassignment.feature.products.productListEntry
+import com.lincollincol.hmassignment.feature.products.productFeatureEntry
 
 @Composable
 fun HMAssignmentApp() {
@@ -22,7 +20,7 @@ fun HMAssignmentApp() {
     Surface(modifier = Modifier.fillMaxSize()) {
         NavDisplay(
             entryProvider = entryProvider {
-                productListEntry(navigator)
+                productFeatureEntry(navigator)
                 // profileFeatureEntry(navigator)
                 // basketFeatureEntry(navigator)
                 // settingsFeatureEntry(navigator)

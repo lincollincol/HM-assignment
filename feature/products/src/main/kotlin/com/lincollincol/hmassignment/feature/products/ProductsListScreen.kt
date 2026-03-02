@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.CollectionInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.invisibleToUser
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -128,7 +129,9 @@ fun ProductsListScreen(
                 CircularProgressIndicator()
             } else if (state.displayError != null) {
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .semantics(mergeDescendants = true) {},
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -325,6 +328,9 @@ fun ProductItem(
                     fontWeight = FontWeight.Bold
                 )
                 Row(
+                    modifier = Modifier.semantics(mergeDescendants = true) {
+                        contentDescription = colorsDescription
+                    },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     model.colors.forEach {
@@ -334,12 +340,12 @@ fun ProductItem(
                                 .size(8.dp)
                                 .background(it)
                                 .border(width = 1.dp, color = Color.Black)
+                                .semantics { hideFromAccessibility() }
                         )
                     }
                     Text(
-                        modifier = Modifier.padding(start = 4.dp).semantics {
-                            contentDescription = colorsDescription
-                        },
+                        modifier = Modifier.padding(start = 4.dp)
+                            .semantics { hideFromAccessibility() },
                         text = model.extraColorsCount,
                         style = MaterialTheme.typography.bodyMedium
                     )
